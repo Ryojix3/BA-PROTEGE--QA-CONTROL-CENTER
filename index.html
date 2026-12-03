@@ -221,6 +221,158 @@ function smokeModal(){if(showRun==='smokeCheck'||showRun==='smokeCheckEdit'){let
  return '';}
 let editingSmokeCheckId=null;
 
+
+function howtoPage(){
+ return heading(
+  'DOCUMENTACIÓN',
+  'How to · Guía de uso',
+  'Manual de referencia para utilizar BA Protege+ QA Control Center.'
+ )+`
+
+ <section class="panel" style="margin-bottom:16px">
+  <h2>1. Panel principal (Dashboard)</h2>
+  <p class="panel-sub">
+   El Dashboard ofrece una visión general del estado de QA.
+  </p>
+  <ul>
+   <li><b>Casos de prueba:</b> cantidad de casos activos del catálogo.</li>
+   <li><b>Ejecuciones:</b> sesiones de testing registradas.</li>
+   <li><b>Bugs abiertos:</b> defectos que todavía requieren resolución.</li>
+   <li><b>Bugs críticos:</b> defectos abiertos con severidad Critical o Blocker.</li>
+   <li><b>Resultados:</b> resumen PASS, FAIL, BLOCKED y NOT RUN de la última ejecución.</li>
+  </ul>
+ </section>
+
+ <section class="panel" style="margin-bottom:16px">
+  <h2>2. Casos de prueba (Test Cases)</h2>
+  <p class="panel-sub">Administración del catálogo de escenarios de testing.</p>
+  <ul>
+   <li><b>Crear escenario:</b> permite registrar un nuevo caso de prueba.</li>
+   <li><b>Editar:</b> modificar información de un caso existente.</li>
+   <li><b>Eliminar del catálogo:</b> archiva el caso sin borrar sus resultados históricos.</li>
+   <li><b>Buscar y filtrar:</b> permite localizar casos por ID, título, módulo o categoría.</li>
+   <li><b>Importar:</b> permite cargar casos mediante los formatos disponibles.</li>
+   <li><b>Plantillas:</b> permite descargar estructuras CSV, XLSX y JSON.</li>
+  </ul>
+  <p class="footnote">
+   Los casos archivados pueden consultarse y restaurarse desde Casos eliminados.
+  </p>
+ </section>
+
+ <section class="panel" style="margin-bottom:16px">
+  <h2>3. Categorías</h2>
+  <p class="panel-sub">Organización funcional de los casos de prueba.</p>
+  <ul>
+   <li>Crear y administrar categorías.</li>
+   <li>Asignar categorías a los casos de prueba.</li>
+   <li>Utilizar las categorías para filtrar y organizar el catálogo.</li>
+   <li>Usar categorías como criterio de selección al configurar suites.</li>
+  </ul>
+ </section>
+
+ <section class="panel" style="margin-bottom:16px">
+  <h2>4. Suites de prueba (Test Suites)</h2>
+  <p class="panel-sub">Agrupación de casos para ejecutar conjuntos específicos de pruebas.</p>
+  <ul>
+   <li>Crear una suite con nombre y descripción.</li>
+   <li>Seleccionar los casos que formarán parte de ella.</li>
+   <li>Agregar casos mediante selección individual o por categoría.</li>
+   <li>Editar la composición de una suite.</li>
+   <li>Iniciar una ejecución utilizando los casos asociados a la suite.</li>
+  </ul>
+  <p class="footnote">
+   Eliminar una suite no elimina los casos del catálogo ni las ejecuciones existentes.
+  </p>
+ </section>
+
+ <section class="panel" style="margin-bottom:16px">
+  <h2>5. Ejecuciones (Test Runs)</h2>
+  <p class="panel-sub">Registro y seguimiento de sesiones de testing.</p>
+  <ol>
+   <li>Seleccionar Nueva ejecución.</li>
+   <li>Ingresar nombre, versión/build y entorno.</li>
+   <li>Seleccionar una suite o elegir una selección personalizada de casos.</li>
+   <li>Iniciar la ejecución.</li>
+   <li>Registrar el resultado de cada caso.</li>
+  </ol>
+  <p><b>Estados disponibles:</b></p>
+  <ul>
+   <li><b>PASS:</b> el resultado cumple con lo esperado.</li>
+   <li><b>FAIL:</b> el resultado no cumple con lo esperado.</li>
+   <li><b>BLOCKED:</b> no se puede completar la prueba.</li>
+   <li><b>SKIPPED:</b> prueba omitida.</li>
+   <li><b>NOT RUN:</b> prueba todavía no ejecutada.</li>
+  </ul>
+  <p class="footnote">
+   Cada ejecución conserva una copia de los casos utilizados para proteger el historial.
+  </p>
+ </section>
+
+ <section class="panel" style="margin-bottom:16px">
+  <h2>6. Smoke Test</h2>
+  <p class="panel-sub">Módulo independiente para verificaciones rápidas de calidad.</p>
+  <ul>
+   <li>Administrar el catálogo de verificaciones.</li>
+   <li>Crear verificaciones individuales o agregar varias en bloque.</li>
+   <li>Crear una ejecución indicando nombre, build, plataforma y dispositivo.</li>
+   <li>Registrar resultados de cada verificación.</li>
+   <li>Guardar ejecuciones como borradores y retomarlas posteriormente.</li>
+   <li>Finalizar una ejecución para conservarla en el historial.</li>
+  </ul>
+  <p><b>Estados:</b> PASS, FAIL, BLOCKED, N/A y NOT RUN.</p>
+  <p class="footnote">
+   Las ejecuciones finalizadas se consultan desde Smoke finalizados.
+  </p>
+ </section>
+
+ <section class="panel" style="margin-bottom:16px">
+  <h2>7. Defectos (Bug Tracking)</h2>
+  <p class="panel-sub">Registro, seguimiento y auditoría de defectos.</p>
+  <ul>
+   <li>Crear defectos y documentar su información de reproducción.</li>
+   <li>Registrar severidad, componente, plataforma y versión afectada.</li>
+   <li>Adjuntar evidencias en los formatos admitidos.</li>
+   <li>Vincular defectos con resultados FAIL cuando corresponda.</li>
+   <li>Actualizar el estado del defecto durante su ciclo de vida.</li>
+   <li>Consultar el historial de modificaciones.</li>
+   <li>Enviar defectos a la papelera y restaurarlos cuando sea necesario.</li>
+  </ul>
+  <p><b>Estados:</b> OPEN, IN PROGRESS, FIXED, RETEST, CLOSED, REOPENED y WONT FIX.</p>
+ </section>
+
+ <section class="panel" style="margin-bottom:16px">
+  <h2>8. Reportes y exportación</h2>
+  <p class="panel-sub">Consulta y extracción de información de QA.</p>
+  <ul>
+   <li>Consultar indicadores de resultados.</li>
+   <li>Visualizar cantidades de PASS, FAIL, BLOCKED y NOT RUN.</li>
+   <li>Exportar información del proyecto en JSON.</li>
+   <li>Exportar el catálogo de casos en CSV.</li>
+  </ul>
+  <p class="footnote">
+   Los indicadores se calculan a partir de los datos disponibles. La cobertura formal de requisitos requiere una matriz de trazabilidad validada por QA.
+  </p>
+ </section>
+
+ <section class="panel">
+  <h2>9. Buenas prácticas de QA</h2>
+  <ul>
+   <li>Utilizar nombres descriptivos para casos, suites y ejecuciones.</li>
+   <li>Registrar pasos reproducibles y resultados esperados concretos.</li>
+   <li>Documentar evidencia cuando se reporte un defecto.</li>
+   <li>Registrar build, plataforma y dispositivo para facilitar la reproducción.</li>
+   <li>No eliminar ejecuciones históricas para corregir información del catálogo.</li>
+   <li>Revisar los resultados FAIL y dar seguimiento a los defectos asociados.</li>
+  </ul>
+ </section>
+
+ <p class="footnote" style="margin-top:16px">
+  BA Protege+ · QA Control Center · Documentación funcional
+ </p>
+ `;
+}
+
+
 function render(){if(!user){$('#root').innerHTML=loginView();return}let body=page==='dashboard'?dashboard():page==='cases'?casesPage():page==='categories'?categoriesPage():page==='deleted'?deletedCasesPage():page==='runs'?runsPage():page==='smoke'?smokePage():page==='smokeHistory'?smokeHistoryPage():page==='smokeHistoryDetail'?smokeHistoryDetail(state.smokeExecutions.find(x=>String(x.id)===String(selectedSmokeExecution))||{}):page==='defects'?defectsPage():page==='suites'?suitesPage():page==='howto'?howtoPage():reportsPage();$('#root').innerHTML=`<div class="app">${nav()}<main class="main"><header class="top"><span>Proyectos　/　<strong>BA Protege+</strong></span><div class="user-chip"><span>${esc(user.email)}</span><button data-action="logout">Cerrar sesión</button></div></header><div class="content">${notice?`<div class="notice">${esc(notice)}<button data-action="dismiss">×</button></div>`:''}${body}</div></main>${modal()}${smokeModal()}</div>`}
 const DEFECT_EVIDENCE_BUCKET='qa-defect-evidence';
 const MAX_EVIDENCE_FILES=5, MAX_EVIDENCE_FILE_BYTES=10*1024*1024;
